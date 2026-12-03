@@ -208,8 +208,15 @@ def search(maze, start, end, heuristic="euclidean"):
 
             # TODO PART 4 Create the f, g, and h values
             # Cost to get to current cell plus one more step
-            child.g = current_node.g + 1
-            # Heuristic costs calculated here, this is using eucledian distance
+            # Straight moves cost 1; diagonal moves (Euclidean 8-connectivity only) cost sqrt(2)
+            dx_step = abs(child.position[0] - current_node.position[0])
+            dy_step = abs(child.position[1] - current_node.position[1])
+            if heuristic == "euclidean" and dx_step == 1 and dy_step == 1:
+                step_cost = sqrt(2)
+            else:
+                step_cost = 1
+            child.g = current_node.g + step_cost
+            # Heuristic cost from distance_to_goal (Manhattan or Euclidean)
             child.h = distance_to_goal(child.position)
             # Total Expected Cost
             child.f = child.g + child.h

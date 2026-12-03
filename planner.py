@@ -73,7 +73,7 @@ class planner:
 
         # Run A* on the cost map to get path in grid cell
         # Pass in the heuristic you want
-        cell_path = search(self.costMap, startPose, endPose, heuristic="manhattan")
+        cell_path = search(self.costMap, startPose, endPose, heuristic="euclidean")
 
         # Reject any missing or partial paths that do not reach goal
         if not cell_path or cell_path[-1] != endPose:
